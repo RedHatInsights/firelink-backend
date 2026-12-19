@@ -2,7 +2,7 @@
 # Multi-stage build: builder for dependencies and tools, distroless runtime
 
 # Build stage — runs as the image default user (65532); non-root throughout
-FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:809f01ba8db118489cff195fe38b512d9ad6996d49002d9622ba3aae28012952 AS build
+FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:ad1d0d6e707e674b5c85c0f0e2523dda96eddd6a495058282b4cc943b99c850e AS build
 
 # Install tar and oc CLI as root (needed for system paths), then switch to non-root
 USER 0
@@ -24,7 +24,7 @@ RUN python3.12 -m venv .venv && \
     .venv/bin/pip install --no-cache-dir -r requirements.txt
 
 # Runtime stage — distroless, non-root, no shell
-FROM registry.access.redhat.com/hi/python:3.12@sha256:7ec601c79877a81a86673a75440cf7f61ecc2753067513af5df6e11891867a6f
+FROM registry.access.redhat.com/hi/python:3.12@sha256:6d81abfb457748fde04673e0b9e18fd0223f2c4c17f59ad28b9a4f6bc726eb25
 
 WORKDIR /opt/app-root/src
 
